@@ -35,7 +35,7 @@ export const crearUsuario = async (req, res) => {
 export const obtenerUsuarios = async (req, res) => {
   try {
     const usuarios = await User.find({ state: true }).select(
-      "nombre apellido correo telefono direccion asistencia porcentajeAsistencia qrDataUrl"
+      "nombre apellido correo telefono direccion asistencia porcentajeAsistencia qrDataUrl codigoQr"
     );
 
     res.status(200).json({

@@ -6,12 +6,13 @@ const JWT_SECRET = process.env.QR_SECRET || "clave-super-secreta";
 
 export const registrarAsistencia = async (req, res) => {
   try {
-    const { qrToken, actividadId } = req.body;
+    const { usuarioId, actividadId } = req.body;
 
-    const decoded = jwt.verify(qrToken, JWT_SECRET);
-    const miembroId = decoded.id;
+    if (!usuarioId || !actividadId) {
+      return res.status(400).json({ message: "usuarioId y actividadId son requeridos" });
+    }
 
-    const miembro = await User.findById(miembroId);
+    const miembro = await User.findById(usuarioId);
     if (!miembro) {
       return res.status(404).json({ message: "Miembro no encontrado" });
     }
@@ -22,13 +23,13 @@ export const registrarAsistencia = async (req, res) => {
     }
 
     const yaRegistrado = actividad.asistentes.some(
-      (a) => a.miembro.toString() === miembroId
+      (a) => a.miembro.toString() === usuarioId
     );
     if (yaRegistrado) {
       return res.status(400).json({ message: "Asistencia ya registrada" });
     }
 
-    actividad.asistentes.push({ miembro: miembroId });
+    actividad.asistentes.push({ miembro: usuarioId });
     await actividad.save();
 
     miembro.asistencia += 1;

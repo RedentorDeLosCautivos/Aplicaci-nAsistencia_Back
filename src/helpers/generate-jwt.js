@@ -8,7 +8,7 @@ export const generateJWT = (uid = " ") =>{
             payload,
             process.env.SECRETORPRIVATEKEY,
             {
-                expiresIn: "1h"
+                expiresIn: "365d"
             },
             (err, token)=>{
                 if(err){
